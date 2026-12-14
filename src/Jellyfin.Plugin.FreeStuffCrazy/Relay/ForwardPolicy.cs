@@ -34,6 +34,16 @@ internal static partial class ForwardPolicy
         ("DELETE", Rx("/Videos/ActiveEncodings")),
         ("GET", Rx($"/Videos/{Id}/(?:master|main)\\.m3u8")),
         ("GET", Rx($"/Videos/{Id}/hls1/[A-Za-z0-9_-]{{1,64}}/[0-9]{{1,7}}\\.(?:ts|mp4|m4s)")),
+        ("GET", Rx($"/Videos/{Id}/{Id}/Subtitles/[0-9]{{1,3}}/0/Stream\\.vtt")),
+        ("GET", Rx($"/Audio/{Id}/(?:master|main)\\.m3u8")),
+        ("GET", Rx($"/Audio/{Id}/hls1/[A-Za-z0-9_-]{{1,64}}/[0-9]{{1,7}}\\.(?:ts|mp4|m4s|aac)")),
+        ("GET", Rx($"/Audio/{Id}/Lyrics")),
+        ("GET", Rx("/Artists/AlbumArtists")),
+        ("GET", Rx($"/Artists/{Id}/Similar")),
+        ("GET", Rx("/MusicGenres")),
+        ("GET", Rx($"/Items/{Id}/InstantMix")),
+        ("GET", Rx($"/Playlists/{Id}/Items")),
+        ("GET", Rx($"/MediaSegments/{Id}")),
     ];
 
     private static readonly HashSet<string> RequestHeaders = new(StringComparer.OrdinalIgnoreCase)

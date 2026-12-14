@@ -138,6 +138,11 @@ viewer couldn't otherwise reach, the connector forwards only:
 | POST | `/Sessions/Playing`, `/Sessions/Playing/Progress`, `/Sessions/Playing/Stopped`, `/Sessions/Logout` |
 | DELETE | `/Videos/ActiveEncodings` |
 | GET | `/Videos/{id}/master.m3u8`, `/Videos/{id}/main.m3u8`, `/Videos/{id}/hls1/{playlist}/{n}.{ts,mp4,m4s}` |
+| GET | `/Videos/{id}/{source}/Subtitles/{n}/0/Stream.vtt` |
+| GET | `/Audio/{id}/master.m3u8`, `/Audio/{id}/main.m3u8`, `/Audio/{id}/hls1/{playlist}/{n}.{ts,mp4,m4s,aac}` |
+| GET | `/Audio/{id}/Lyrics` |
+| GET | `/Artists/AlbumArtists`, `/Artists/{id}/Similar`, `/MusicGenres` |
+| GET | `/Items/{id}/InstantMix`, `/Playlists/{id}/Items`, `/MediaSegments/{id}` |
 
 `{id}` is a Jellyfin item ID (32 hex digits, with or without dashes). Paths
 are matched case-insensitively and must not contain percent-encoding,

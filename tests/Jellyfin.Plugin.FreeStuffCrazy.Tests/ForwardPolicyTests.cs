@@ -34,6 +34,17 @@ public class ForwardPolicyTests
     [InlineData("GET", "/Videos/" + Item + "/master.m3u8?PlaySessionId=abc")]
     [InlineData("GET", "/Videos/" + DashedItem + "/hls1/main/12.ts")]
     [InlineData("GET", "/Videos/" + Item + "/hls1/main/0.mp4?runtimeTicks=0")]
+    [InlineData("GET", "/Videos/" + Item + "/" + Item + "/Subtitles/2/0/Stream.vtt")]
+    [InlineData("GET", "/Audio/" + Item + "/main.m3u8?PlaySessionId=abc")]
+    [InlineData("GET", "/audio/" + DashedItem + "/hls1/main/3.aac")]
+    [InlineData("GET", "/Audio/" + Item + "/hls1/main/0.mp4")]
+    [InlineData("GET", "/Audio/" + Item + "/Lyrics?userId=" + Item)]
+    [InlineData("GET", "/Artists/AlbumArtists?ParentId=" + Item + "&Limit=1000&StartIndex=0")]
+    [InlineData("GET", "/Artists/" + Item + "/Similar?Limit=12")]
+    [InlineData("GET", "/MusicGenres?ParentId=" + Item)]
+    [InlineData("GET", "/Items/" + Item + "/InstantMix?Limit=30")]
+    [InlineData("GET", "/Playlists/" + Item + "/Items?userId=" + Item)]
+    [InlineData("GET", "/MediaSegments/" + Item)]
     public void ForwardsWhatThePlayerUses(string method, string path) =>
         Assert.True(ForwardPolicy.IsAllowed(method, path));
 
@@ -50,6 +61,25 @@ public class ForwardPolicyTests
     [InlineData("GET", "/Items/not-an-id")]
     [InlineData("GET", "/Videos/" + Item + "/stream.mkv")]
     [InlineData("GET", "/Videos/" + Item + "/hls1/main/12.exe")]
+    // The music and library paths are read-only lookups, only with the method and shape the player uses.
+    [InlineData("POST", "/Artists/AlbumArtists")]
+    [InlineData("DELETE", "/Playlists/" + Item + "/Items")] // removes tracks
+    [InlineData("POST", "/Playlists/" + Item + "/Items")] // adds tracks
+    [InlineData("POST", "/Playlists")] // creates one
+    [InlineData("GET", "/Artists")]
+    [InlineData("GET", "/Artists/" + Item)]
+    [InlineData("GET", "/Artists/not-an-id/Similar")]
+    [InlineData("GET", "/Audio/" + Item + "/stream.mp3")] // a direct download
+    [InlineData("GET", "/Audio/" + Item + "/hls1/main/3.exe")]
+    [InlineData("GET", "/Audio/" + Item + "/Lyrics/Search")]
+    [InlineData("POST", "/Audio/" + Item + "/Lyrics")] // uploads lyrics
+    [InlineData("DELETE", "/Audio/" + Item + "/Lyrics")]
+    [InlineData("GET", "/Videos/" + Item + "/" + Item + "/Subtitles/2/0/Stream.srt")]
+    [InlineData("GET", "/Videos/" + Item + "/" + Item + "/Subtitles/2/0/Stream.vtt/extra")]
+    [InlineData("POST", "/Videos/" + Item + "/Subtitles")] // uploads a subtitle
+    [InlineData("GET", "/MediaSegments/not-an-id")]
+    [InlineData("GET", "/MusicGenres/Rock")]
+    [InlineData("POST", "/Items/" + Item + "/InstantMix")]
     public void RefusesEverythingElse(string method, string path) =>
         Assert.False(ForwardPolicy.IsAllowed(method, path));
 
