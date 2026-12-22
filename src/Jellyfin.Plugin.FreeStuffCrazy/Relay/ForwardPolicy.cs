@@ -44,6 +44,9 @@ internal static partial class ForwardPolicy
         ("GET", Rx($"/Items/{Id}/InstantMix")),
         ("GET", Rx($"/Playlists/{Id}/Items")),
         ("GET", Rx($"/MediaSegments/{Id}")),
+        ("GET", Rx("/LiveTv/(?:Info|Channels|Programs)")),
+        ("POST", Rx("/LiveStreams/Close")),
+        ("GET", Rx($"/Videos/{Id}/stream\\.ts")),
     ];
 
     private static readonly HashSet<string> RequestHeaders = new(StringComparer.OrdinalIgnoreCase)
