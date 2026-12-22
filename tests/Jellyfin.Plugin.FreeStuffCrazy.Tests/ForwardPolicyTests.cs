@@ -45,6 +45,11 @@ public class ForwardPolicyTests
     [InlineData("GET", "/Items/" + Item + "/InstantMix?Limit=30")]
     [InlineData("GET", "/Playlists/" + Item + "/Items?userId=" + Item)]
     [InlineData("GET", "/MediaSegments/" + Item)]
+    [InlineData("GET", "/LiveTv/Info")]
+    [InlineData("GET", "/LiveTv/Channels?AddCurrentProgram=true")]
+    [InlineData("GET", "/LiveTv/Programs?ChannelIds=" + Item + "&MinEndDate=2026-12-22T00:00:00Z")]
+    [InlineData("POST", "/LiveStreams/Close?liveStreamId=abc_def")]
+    [InlineData("GET", "/videos/" + DashedItem + "/stream.ts?LiveStreamId=abc_def&PlaySessionId=x")]
     public void ForwardsWhatThePlayerUses(string method, string path) =>
         Assert.True(ForwardPolicy.IsAllowed(method, path));
 
@@ -79,6 +84,13 @@ public class ForwardPolicyTests
     [InlineData("POST", "/Videos/" + Item + "/Subtitles")] // uploads a subtitle
     [InlineData("GET", "/MediaSegments/not-an-id")]
     [InlineData("GET", "/MusicGenres/Rock")]
+    [InlineData("POST", "/LiveTv/Channels")]
+    [InlineData("GET", "/LiveTv/Recordings")]
+    [InlineData("GET", "/LiveTv/Timers")]
+    [InlineData("DELETE", "/LiveTv/Programs")]
+    [InlineData("GET", "/LiveStreams/Close")]
+    [InlineData("GET", "/videos/" + Item + "/stream")]
+    [InlineData("GET", "/videos/" + Item + "/stream.mkv")]
     [InlineData("POST", "/Items/" + Item + "/InstantMix")]
     public void RefusesEverythingElse(string method, string path) =>
         Assert.False(ForwardPolicy.IsAllowed(method, path));

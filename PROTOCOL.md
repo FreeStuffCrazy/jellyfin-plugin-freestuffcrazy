@@ -143,6 +143,9 @@ viewer couldn't otherwise reach, the connector forwards only:
 | GET | `/Audio/{id}/Lyrics` |
 | GET | `/Artists/AlbumArtists`, `/Artists/{id}/Similar`, `/MusicGenres` |
 | GET | `/Items/{id}/InstantMix`, `/Playlists/{id}/Items`, `/MediaSegments/{id}` |
+| GET | `/LiveTv/Info`, `/LiveTv/Channels`, `/LiveTv/Programs` |
+| POST | `/LiveStreams/Close` |
+| GET | `/Videos/{id}/stream.ts` |
 
 `{id}` is a Jellyfin item ID (32 hex digits, with or without dashes). Paths
 are matched case-insensitively and must not contain percent-encoding,
